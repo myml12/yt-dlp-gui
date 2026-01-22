@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>yt-dlp GUI</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -17,13 +19,8 @@
                 <form id="downloadForm">
                     <div class="form-group">
                         <label for="url">URL</label>
-                        <input 
-                            type="text" 
-                            id="url" 
-                            name="url" 
-                            placeholder="https://www.youtube.com/watch?v=..." 
-                            required
-                        >
+                        <input type="text" id="url" name="url" placeholder="https://www.youtube.com/watch?v=..."
+                            required>
                         <button type="button" id="infoBtn" class="btn-secondary">情報取得</button>
                     </div>
 
@@ -38,10 +35,12 @@
                     </div>
 
                     <div id="formatSelection" class="format-selection" style="display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                             <label style="font-weight: 600; margin: 0;">フォーマット選択</label>
-                            <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" id="useManualFormat" style="cursor: pointer;">
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                                <input type="checkbox" id="useManualFormat" checked style="cursor: pointer;">
                                 <span>手動選択</span>
                             </label>
                         </div>
@@ -92,7 +91,8 @@
             <div id="progressCard" class="card progress-card" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <h2 style="margin: 0;">ダウンロード進捗</h2>
-                    <button id="clearBtn" class="btn-secondary" style="width: auto; margin: 0; padding: 8px 16px; display: none;">
+                    <button id="clearBtn" class="btn-secondary"
+                        style="width: auto; margin: 0; padding: 8px 16px; display: none;">
                         クリア
                     </button>
                 </div>
@@ -114,5 +114,5 @@
 
     <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
-</html>
 
+</html>

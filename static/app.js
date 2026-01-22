@@ -24,6 +24,14 @@ const autoSelectionOptions = document.getElementById('autoSelectionOptions');
 let selectedFormatId = null;
 let formatsData = [];
 
+// URL入力欄でEnterキーを押したときに情報取得
+urlInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        infoBtn.click();
+    }
+});
+
 // フォーム送信
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -129,8 +137,14 @@ infoBtn.addEventListener('click', async () => {
                 formatsData = data.formats;
                 displayFormatList(data.formats);
                 formatSelection.style.display = 'block';
-                // 初期状態では手動選択モードはオフなので、フォーマットリストは非表示
-                formatList.style.display = 'none';
+                // デフォルトで手動選択モードがONなので、フォーマットリストを表示
+                if (useManualFormat.checked) {
+                    formatList.style.display = 'block';
+                    autoSelectionOptions.style.display = 'none';
+                } else {
+                    formatList.style.display = 'none';
+                    autoSelectionOptions.style.display = 'grid';
+                }
             }
         } else {
             showMessage(data.error || '情報の取得に失敗しました', 'error');
@@ -522,6 +536,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="mkv">MKV</option>
             <option value="webm">WebM</option>
         `;
+    }
+    
+    // デフォルトで手動選択モードがONなので、自動選択オプションを非表示
+    if (useManualFormat.checked) {
+        autoSelectionOptions.style.display = 'none';
     }
 });
 
